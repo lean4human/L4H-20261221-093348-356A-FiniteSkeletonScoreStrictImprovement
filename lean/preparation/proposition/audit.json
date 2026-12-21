@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-leaf tree has zero gain and is covered by the universal quantifier.",
+      "clause": "domain",
+      "conclusion": "The premise supplies precisely a normalized full tree for the comparison.",
+      "definitions": "Leaves have positive real weights and forks have exactly two children. The mass recursion adds the child masses.",
+      "dependencies": "The recursive data type gives finite trees. Adding the two positive child masses preserves positivity.",
+      "hypotheses": "The domain imposes no restriction on tree depth or equality of sibling masses.",
+      "nonvacuity": "A leaf with real weight one and its positivity proof has mass one.",
+      "quantifiers": "Every inductively generated skeleton with total mass one is included.",
+      "scope_and_credit": "The note defines this weighted domain inspired by the four-block model of Dossou-Olory and Wagner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal first split preserves the one-leaf score. At a tied root the larger mass is still strictly above half the smaller mass.",
+      "clause": "increase",
+      "conclusion": "The original score is strictly less than the competing score, as required in section two.",
+      "definitions": "Gain adds both child gains and the local symmetric polynomial. Score rescales this sum by ten sevenths and adds one seventh.",
+      "dependencies": "All splits in the smaller subtree have nonpositive gain. Contraction therefore weakly increases score before the strictly profitable two-step replacement.",
+      "hypotheses": "The new tree has its own unit mass equality. Its type enforces positivity on every leaf.",
+      "nonvacuity": "Splitting the smaller mass into two positive equal parts and keeping the larger subtree preserves total mass.",
+      "quantifiers": "The competitor may depend on the given tree and may have a different number of leaves.",
+      "scope_and_credit": "The note supplies the strict comparison. The cited paper motivates the construction without proving the new assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "59417c42339529c1b4bbfde95c2d4ea3d2aeda3f2610eb00dc981569fe9431f4",
+  "repository": "lean4human/L4H-20261221-093348-356A-FiniteSkeletonScoreStrictImprovement",
+  "reviewer_operation": "site-review-ZdxjAO0s7Uvc65SY3YK4lw-bkH1bPFVht_1RBpJfCiY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The domain clause fixes the entire positive finite weighted tree and unit mass. The second clause independently requires unit mass on the improved tree and a strict increase. This comparison makes no claim to the value of inducibility.",
+  "source_digest": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
+  "target_id": "proposition"
+}
