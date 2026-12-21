@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261221-093348-356A-FiniteSkeletonScoreStrictImprovement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546",
+      "source": {
+        "revision": "b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+        "path": "README.md",
+        "sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
+        "authors": [
+          "Codex (GPT-6)"
+        ],
+        "locator": "Section 2, Strict improvement theorem",
+        "prior_credit": "Dossou-Olory and Wagner introduced the motivating four-block candidate. This note proves strict improvement for every finite weighted skeleton."
+      },
+      "reading": {
+        "en": {
+          "statement": "A finite rooted full binary tree has positive real leaf masses summing to one. Each internal mass is the sum of its child masses. For child masses $x,y$ write $G(x,y)=xy(x-y)^2(7(x+y)-6)$. The score is $1/7+(10/7)\\sum G(x,y)$ over internal vertices, with empty sum zero. Every such tree admits another such tree with strictly larger score.",
+          "title": "Strict improvement of finite balanced-block skeletons",
+          "value": "Checks strict improvement for all finite shapes and real masses, including ties at the root."
+        },
+        "zh": {
+          "statement": "有限有根满二叉树的叶质量是总和为一的正实数，内部节点质量为两子质量之和。对两子质量 $x,y$ 定义 $G(x,y)=xy(x-y)^2(7(x+y)-6)$。得分为 $1/7+(10/7)\\sum G(x,y)$，求和遍及所有内部节点，空和为零。 对每棵这样的树，都存在另一棵满足同样条件且得分严格更高的树。",
+          "title": "有限均分块骨架的严格改进",
+          "value": "核验任意有限形状和实质量下的严格改进，包括根部两侧等重的情形。"
+        }
+      }
+    }
+  }
 }
