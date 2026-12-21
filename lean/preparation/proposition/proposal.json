@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every such skeleton",
+      "id": "domain",
+      "lean_fragment": "∀ t : BlockSkeleton, mass t = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "another finite positive-mass skeleton of total mass one with strictly larger score",
+      "id": "increase",
+      "lean_fragment": "∃ u : BlockSkeleton, mass u = 1 ∧ score t < score u",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+  "reading": {
+    "en": {
+      "contribution": "Contract the smaller side and split its mass into two consecutive branches.",
+      "credit": "Dossou-Olory and Wagner introduced the motivating four-block candidate. This note proves strict improvement for every finite weighted skeleton.",
+      "motivation": "Can a finite block construction maximize this score?",
+      "statement": "A finite rooted full binary tree has positive real leaf masses summing to one. Each internal mass is the sum of its child masses. For child masses $x,y$ write $G(x,y)=xy(x-y)^2(7(x+y)-6)$. The score is $1/7+(10/7)\\sum G(x,y)$ over internal vertices, with empty sum zero. Every such tree admits another such tree with strictly larger score.",
+      "title": "Strict improvement of finite balanced-block skeletons"
+    },
+    "zh": {
+      "contribution": "收缩较轻一侧，将其质量等分后依次分出。",
+      "credit": "原论文给出四块构造，本稿证明所有有限骨架都能严格改进。",
+      "motivation": "有限分块能否达到得分最大值？",
+      "statement": "有限有根满二叉树的叶质量是总和为一的正实数，内部节点质量为两子质量之和。对两子质量 $x,y$ 定义 $G(x,y)=xy(x-y)^2(7(x+y)-6)$。得分为 $1/7+(10/7)\\sum G(x,y)$，求和遍及所有内部节点，空和为零。 对每棵这样的树，都存在另一棵满足同样条件且得分严格更高的树。",
+      "title": "有限均分块骨架的严格改进"
+    }
+  },
+  "repository": "lean4human/L4H-20261221-093348-356A-FiniteSkeletonScoreStrictImprovement",
+  "review_scope": {
+    "boundary_cases": "The single leaf can first split equally. A root tie allows either branch.",
+    "correspondence": {
+      "conclusion": "A second admissible skeleton scores strictly more.",
+      "correspondence": "Child order is immaterial because the gain is symmetric. Both trees may have arbitrary finite sizes.",
+      "definitions": "BlockSkeleton enforces two children or one positive leaf. Mass and gain are recursive sums.",
+      "hypotheses": "Only total mass one remains to impose explicitly.",
+      "reviewer": "site-review-ZdxjAO0s7Uvc65SY3YK4lw-bkH1bPFVht_1RBpJfCiY",
+      "scope": "Finite optimization only. No claim of determining the exact inducibility.",
+      "source_statement": "Every such skeleton has another finite positive-mass skeleton of total mass one with strictly larger score."
+    },
+    "dependencies": "Real arithmetic and structural recursion on the included inductive type.",
+    "domains": "Finite inductive binary trees with positive real leaf masses.",
+    "nonvacuity": "One leaf of mass one is admissible.",
+    "preparer": "site-publication-b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+    "reviewer": "site-review-ZdxjAO0s7Uvc65SY3YK4lw-bkH1bPFVht_1RBpJfCiY",
+    "source_sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
+    "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Codex (GPT-6)"
+    ],
+    "locator": "Section 2, Strict improvement theorem",
+    "path": "README.md",
+    "prior_credit": "Dossou-Olory and Wagner introduced the motivating four-block candidate. This note proves strict improvement for every finite weighted skeleton.",
+    "revision": "b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+    "sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683"
+  },
+  "source_digest": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
+  "sources": {
+    "README.md": {
+      "sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\n\ndef G (x y : ℝ) := x*y*(x-y)^2*(7*(x+y)-6)\ninductive BlockSkeleton where\n  | leaf (w : ℝ) (hw : 0<w)\n  | fork (l r : BlockSkeleton)\n\ndef mass : BlockSkeleton → ℝ\n  | .leaf w _ => w\n  | .fork l r => mass l + mass r\n\ndef gain : BlockSkeleton → ℝ\n  | .leaf _ _ => 0\n  | .fork l r => gain l + gain r + G (mass l) (mass r)\n\nnoncomputable def score (t : BlockSkeleton) := 1/7 + 10/7*gain t\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : BlockSkeleton, mass t = 1 → ∃ u : BlockSkeleton, mass u = 1 ∧ score t < score u\n",
+    "state": "preparing",
+    "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546"
+  },
+  "target_id": "proposition"
+}

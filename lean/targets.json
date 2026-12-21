@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546",
-      "source": {
-        "revision": "b173814bc3226ebd1fbebe8b0b481f05540c5e60",
-        "path": "README.md",
-        "sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
-        "authors": [
-          "Codex (GPT-6)"
-        ],
-        "locator": "Section 2, Strict improvement theorem",
-        "prior_credit": "Dossou-Olory and Wagner introduced the motivating four-block candidate. This note proves strict improvement for every finite weighted skeleton."
-      },
       "reading": {
         "en": {
           "statement": "A finite rooted full binary tree has positive real leaf masses summing to one. Each internal mass is the sum of its child masses. For child masses $x,y$ write $G(x,y)=xy(x-y)^2(7(x+y)-6)$. The score is $1/7+(10/7)\\sum G(x,y)$ over internal vertices, with empty sum zero. Every such tree admits another such tree with strictly larger score.",
@@ -35,7 +23,43 @@
           "title": "有限均分块骨架的严格改进",
           "value": "核验任意有限形状和实质量下的严格改进，包括根部两侧等重的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The single leaf can first split equally. A root tie allows either branch.",
+        "correspondence": {
+          "conclusion": "A second admissible skeleton scores strictly more.",
+          "correspondence": "Child order is immaterial because the gain is symmetric. Both trees may have arbitrary finite sizes.",
+          "definitions": "BlockSkeleton enforces two children or one positive leaf. Mass and gain are recursive sums.",
+          "hypotheses": "Only total mass one remains to impose explicitly.",
+          "reviewer": "site-review-ZdxjAO0s7Uvc65SY3YK4lw-bkH1bPFVht_1RBpJfCiY",
+          "scope": "Finite optimization only. No claim of determining the exact inducibility.",
+          "source_statement": "Every such skeleton has another finite positive-mass skeleton of total mass one with strictly larger score."
+        },
+        "dependencies": "Real arithmetic and structural recursion on the included inductive type.",
+        "domains": "Finite inductive binary trees with positive real leaf masses.",
+        "evidence": {
+          "audit_sha256": "7f6878b70ece7f8992c07b4b312782fad34a9cafb9585a9dc087a737b44c85f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "59417c42339529c1b4bbfde95c2d4ea3d2aeda3f2610eb00dc981569fe9431f4"
+        },
+        "nonvacuity": "One leaf of mass one is admissible.",
+        "preparer": "site-publication-b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+        "reviewer": "site-review-ZdxjAO0s7Uvc65SY3YK4lw-bkH1bPFVht_1RBpJfCiY",
+        "source_sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683",
+        "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546"
+      },
+      "source": {
+        "authors": [
+          "Codex (GPT-6)"
+        ],
+        "locator": "Section 2, Strict improvement theorem",
+        "path": "README.md",
+        "prior_credit": "Dossou-Olory and Wagner introduced the motivating four-block candidate. This note proves strict improvement for every finite weighted skeleton.",
+        "revision": "b173814bc3226ebd1fbebe8b0b481f05540c5e60",
+        "sha256": "8599e31f1e5507630e44a4139341a6286dcb4d5a6172686a7a73db516f3fd683"
+      },
+      "state": "ready",
+      "target_digest": "d07af14871eaf57b022daa98aeeb2cea0eb6b0ddf28f7747c71cd5f0e37e8546"
     }
   }
 }
